@@ -1,0 +1,25 @@
+# Python / Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDEs
+.idea/
+.vscode/
+
+# Runtime outputs & local secrets
+result/
+data/
+*.xlsx
+*.log
+config/email_config.json
+email_config.json
+
+# OS
+.DS_Store
+Thumbs.db

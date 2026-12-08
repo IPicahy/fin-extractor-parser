@@ -1,0 +1,191 @@
+QMainWindow {
+    background-color: #F2F0EB;
+}
+QWidget {
+    font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+    color: #4A585B;
+}
+QListWidget {
+    outline: none;
+    background-color: transparent;
+    border: none;
+    padding: 10px;
+}
+QListWidget::item {
+    outline: none;
+    color: #7D8D91;
+    padding: 10px;
+    border-radius: 4px;
+}
+QListWidget::item:selected {
+    outline: none;
+    background-color: #E4DFD9;
+    color: #111111;
+    font-weight: bold;
+}
+QListWidget::item:hover:!selected {
+    background-color: #E4DFD9;
+}
+
+QLabel {
+    color: #4A585B;
+}
+QTabWidget::pane {
+    border: none;
+    background: #E4DFD9;
+    border-radius: 8px;
+}
+QTabBar::tab {
+    background: #F2F0EB;
+    border: none;
+    padding: 8px 18px;
+    margin-right: 2px;
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+    color: #7D8D91;
+    font-weight: 500;
+}
+QTabBar::tab:selected {
+    background: #E4DFD9;
+    color: #3A484C;
+    border-bottom-color: #E4DFD9;
+}
+QTabBar::tab:hover:!selected {
+    background: #E4DFD9;
+    color: #3A484C;
+}
+QLineEdit, QTextEdit {
+    background-color: #F2F0EB;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    color: #3A484C;
+}
+QLineEdit:focus, QTextEdit:focus {
+    border: 1px solid #7D8D91;
+}
+QPushButton {
+    background-color: #7D8D91;
+    color: #F2F0EB;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #A1B2B8;
+}
+QPushButton:pressed {
+    background-color: #6A797D;
+}
+QPushButton:disabled {
+    background-color: #D2DBDB;
+    color: #A1B2B8;
+}
+QProgressBar {
+    border: none;
+    border-radius: 8px;
+    text-align: center;
+    background-color: #F2F0EB;
+    color: #3A484C;
+    min-height: 22px;
+}
+QProgressBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #7D8D91, stop:1 #A1B2B8);
+    border-radius: 8px;
+}
+QTableWidget, QTableView {
+    background-color: #E4DFD9;
+    gridline-color: transparent;
+    border: none;
+    color: #3A484C;
+    border-radius: 8px;
+    outline: none;
+}
+QTableView::item:focus {
+    outline: none;
+    border: none;
+}
+QHeaderView::section {
+    background-color: #E4DFD9;
+    color: #7D8D91;
+    padding: 8px;
+    border: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+QTableWidget::item:selected, QTableView::item:selected {
+    background-color: #7D8D91;
+    color: #F2F0EB;
+}
+QTableWidget::item, QTableView::item {
+    padding: 4px;
+}
+QComboBox {
+    background-color: #F2F0EB;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 10px;
+    color: #3A484C;
+}
+QComboBox:hover {
+    border: 1px solid #7D8D91;
+}
+QComboBox::drop-down {
+    border: none;
+}
+QComboBox QAbstractItemView {
+    background-color: #E4DFD9;
+    color: #3A484C;
+    border: none;
+    selection-background-color: #7D8D91;
+    selection-color: #F2F0EB;
+}
+QScrollBar:vertical {
+    background: #F2F0EB;
+    width: 16px;
+    border-radius: 8px;
+    margin: 2px;
+}
+QScrollBar::handle:vertical {
+    background: #D2DBDB;
+    border-radius: 8px;
+    min-height: 30px;
+}
+QScrollBar::handle:vertical:hover {
+    background: #7D8D91;
+}
+QScrollBar::handle:vertical:pressed {
+    background: #505F63;
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+    background: none;
+}
+QScrollBar:horizontal {
+    background: #F2F0EB;
+    height: 16px;
+    border-radius: 8px;
+    margin: 2px;
+}
+QScrollBar::handle:horizontal {
+    background: #D2DBDB;
+    border-radius: 8px;
+    min-width: 30px;
+}
+QScrollBar::handle:horizontal:hover {
+    background: #7D8D91;
+}
+QScrollBar::handle:horizontal:pressed {
+    background: #505F63;
+}
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
+    background: none;
+}

@@ -1,0 +1,7 @@
+requests
+beautifulsoup4
+pandas
+openpyxl
+PySide6
+playwright
+spacy

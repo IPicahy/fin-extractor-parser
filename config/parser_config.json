@@ -1,0 +1,308 @@
+{
+    "sites": [
+        {
+            "domain": "bankinform.ru",
+            "url": "https://bankinform.ru/services/deposits/find?period=3\nhttps://bankinform.ru/services/deposits/find?period=6\nhttps://bankinform.ru/services/deposits/find?period=12\nhttps://bankinform.ru/services/deposits/find?period=24\nhttps://bankinform.ru/services/deposits/find?period=36\nhttps://bankinform.ru/services/deposits/find?period=48\nhttps://bankinform.ru/services/deposits/nakopitelynie-scheta",
+            "excel_output": {
+                "base_columns": [
+                    "Банк",
+                    "Вклад",
+                    "Теги",
+                    "Ставка, % годовых",
+                    "Эфф. ставка",
+                    "Срок",
+                    "Сумма",
+                    "Начисление %",
+                    "Ссылка"
+                ],
+                "sheets": [
+                    "3 месяца",
+                    "6 месяцев",
+                    "12 месяцев",
+                    "24 месяца",
+                    "36 месяцев",
+                    "48 месяцев",
+                    "Спорные",
+                    "Накопительные счета"
+                ],
+                "formulas": []
+            },
+            "pagination": {
+                "param": "page",
+                "max_pages": 15
+            },
+            "list_page": {
+                "container_selector": "table.b-table",
+                "row_selector": "tr",
+                "exclude_words": [
+                    "финуслуги",
+                    "социальный"
+                ],
+                "fields": [
+                    {
+                        "name": "Банк",
+                        "extract": "text",
+                        "selector": "td:nth-of-type(1) .minor a"
+                    },
+                    {
+                        "name": "Вклад",
+                        "extract": "text",
+                        "selector": "td:nth-of-type(1) .major a"
+                    },
+                    {
+                        "name": "_detail_link",
+                        "extract": "attribute",
+                        "selector": "td:nth-of-type(1) .major a",
+                        "attribute": "href"
+                    },
+                    {
+                        "name": "Теги",
+                        "extract": "text_join",
+                        "selector": "td:nth-of-type(1) .minor ul.special li.item",
+                        "join_with": ", "
+                    },
+                    {
+                        "name": "_rate_type",
+                        "extract": "text",
+                        "selector": "td:nth-of-type(5) span"
+                    },
+                    {
+                        "name": "Ставка, % годовых",
+                        "extract": "text",
+                        "selector": "td:nth-of-type(2)"
+                    },
+                    {
+                        "name": "Срок",
+                        "extract": "text",
+                        "selector": "td:nth-of-type(3)"
+                    },
+                    {
+                        "name": "Сумма",
+                        "extract": "text",
+                        "selector": "td:nth-of-type(4)"
+                    },
+                    {
+                        "name": "Начисление %",
+                        "extract": "text_join",
+                        "selector": [
+                            "td:nth-of-type(5)",
+                            "td:nth-of-type(6)"
+                        ],
+                        "join_with": " "
+                    }
+                ]
+            },
+            "detail_page": {
+                "url_field": "_detail_link",
+                "fields": [
+                    {
+                        "name": "3 месяца",
+                        "selector": "table.b-table, table.grid",
+                        "extract": "table_match",
+                        "headers": [
+                            "90 дн",
+                            "91 дн",
+                            "3 мес"
+                        ]
+                    },
+                    {
+                        "name": "6 месяцев",
+                        "selector": "table.b-table, table.grid",
+                        "extract": "table_match",
+                        "headers": [
+                            "180 дн",
+                            "181 дн",
+                            "6 мес"
+                        ]
+                    },
+                    {
+                        "name": "12 месяцев",
+                        "selector": "table.b-table, table.grid",
+                        "extract": "table_match",
+                        "headers": [
+                            "365 дн",
+                            "366 дн",
+                            "367 дн",
+                            "12 мес",
+                            "1 год"
+                        ]
+                    },
+                    {
+                        "name": "24 месяца",
+                        "selector": "table.b-table, table.grid",
+                        "extract": "table_match",
+                        "headers": [
+                            "730 дн",
+                            "731 дн",
+                            "24 мес",
+                            "2 года"
+                        ]
+                    },
+                    {
+                        "name": "36 месяцев",
+                        "selector": "table.b-table, table.grid",
+                        "extract": "table_match",
+                        "headers": [
+                            "1095 дн",
+                            "1096 дн",
+                            "1098 дн",
+                            "1100 дн",
+                            "1080 дн",
+                            "1000 дн",
+                            "36 мес",
+                            "37 мес",
+                            "35 мес",
+                            "36 месяцев",
+                            "3 года",
+                            "3 г",
+                            "3г",
+                            "3 г.",
+                            "от 3 лет",
+                            "до 3 лет",
+                            "3-4 года",
+                            "3-5 лет"
+                        ]
+                    },
+                    {
+                        "name": "48 месяцев",
+                        "selector": "table.b-table, table.grid",
+                        "extract": "table_match",
+                        "headers": [
+                            "1460 дн",
+                            "1461 дн",
+                            "1500 дн",
+                            "1440 дн",
+                            "1400 дн",
+                            "48 мес",
+                            "49 мес",
+                            "48 месяцев",
+                            "4 года",
+                            "4 г",
+                            "4г",
+                            "4 г.",
+                            "от 4 лет",
+                            "4-5 лет",
+                            "5 лет",
+                            "1825 дн",
+                            "1826 дн",
+                            "60 мес",
+                            "60 месяцев",
+                            "от 3 лет",
+                            "свыше 3 лет"
+                        ]
+                    },
+                    {
+                        "name": "Тип вклада",
+                        "selector": "",
+                        "extract": "feature_label",
+                        "label": "Тип вклада:",
+                        "include_commentary": true,
+                        "only_for": "Накопительные счета"
+                    },
+                    {
+                        "name": "Срок вклада",
+                        "selector": "",
+                        "extract": "feature_label",
+                        "label": "Срок вклада:",
+                        "include_commentary": true,
+                        "only_for": "Накопительные счета"
+                    },
+                    {
+                        "name": "Клиенты",
+                        "selector": "",
+                        "extract": "feature_label",
+                        "label": "Клиенты:",
+                        "include_commentary": true,
+                        "only_for": "Накопительные счета"
+                    },
+                    {
+                        "name": "Когда открывать",
+                        "selector": "",
+                        "extract": "feature_label",
+                        "label": "Когда открывать:",
+                        "include_commentary": true,
+                        "only_for": "Накопительные счета"
+                    },
+                    {
+                        "name": "Оформление",
+                        "selector": "",
+                        "extract": "feature_label",
+                        "label": "Оформление:",
+                        "include_commentary": true,
+                        "only_for": "Накопительные счета"
+                    },
+                    {
+                        "name": "Как увеличить базовую ставку",
+                        "selector": "",
+                        "extract": "section_text",
+                        "label": "Как увеличить базовую ставку",
+                        "only_for": "Накопительные счета"
+                    },
+                    {
+                        "name": "Тип начисления процентов",
+                        "selector": "",
+                        "extract": "feature_label",
+                        "label": "Тип начисления процентов:",
+                        "include_commentary": true,
+                        "only_for": "Накопительные счета"
+                    },
+                    {
+                        "name": "Начисление процентов детально",
+                        "selector": "div.container",
+                        "extract": "section_field",
+                        "section_label": "Выплата и начисление процентов",
+                        "label": "Начисление процентов:",
+                        "only_for": "Накопительные счета"
+                    },
+                    {
+                        "name": "Выплата процентов",
+                        "selector": "",
+                        "extract": "feature_label",
+                        "label": "Выплата процентов:",
+                        "include_commentary": true,
+                        "only_for": "Накопительные счета"
+                    },
+                    {
+                        "name": "Пополнение",
+                        "selector": "",
+                        "extract": "feature_label",
+                        "label": "Пополнение:",
+                        "include_commentary": true,
+                        "only_for": "Накопительные счета"
+                    },
+                    {
+                        "name": "Расходные операции",
+                        "selector": "",
+                        "extract": "feature_label",
+                        "label": "Расходные операции:",
+                        "include_commentary": true,
+                        "only_for": "Накопительные счета"
+                    },
+                    {
+                        "name": "Расторжение",
+                        "selector": "",
+                        "extract": "feature_label",
+                        "label": "Расторжение:",
+                        "include_commentary": true,
+                        "only_for": "Накопительные счета"
+                    },
+                    {
+                        "name": "Пролонгация",
+                        "selector": "",
+                        "extract": "feature_label",
+                        "label": "Пролонгация:",
+                        "include_commentary": true,
+                        "only_for": "Накопительные счета"
+                    },
+                    {
+                        "name": "Ставка при сроке вклада",
+                        "selector": "table",
+                        "extract": "rate_table_text",
+                        "only_for": "Накопительные счета"
+                    }
+                ]
+            }
+        }
+    ],
+    "theme": "dark"
+}
